@@ -89,6 +89,10 @@ def validate_entry(text):
             "no-surrounding-whitespace: entry has leading or trailing "
             "whitespace"
         )
+    if not text.endswith((".", "!", "?")):
+        failures.append(
+            "single-sentence: entry must end with terminal punctuation"
+        )
     return failures
 
 
@@ -112,7 +116,7 @@ def check_entry():
                 )
         else:
             print(
-                "check %s OK: %d chars, %d bytes"
+                "check %s OK: %d chars, %d bytes, single sentence"
                 % (name, len(text), byte_count)
             )
     return 0 if ok else 1
